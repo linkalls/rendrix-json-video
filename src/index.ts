@@ -1,5 +1,5 @@
 import {fileURLToPath} from "node:url";
-import {render,type RenderOptions} from "rendrix/render";
+import type {RenderOptions} from "rendrix/render";
 import {loadProject} from "./loader";
 export {parseProject,totalFrames,videoSchema,sceneSchema} from "./schema";
 export {loadProject} from "./loader";
@@ -11,6 +11,9 @@ export async function renderJsonFile(options:{
   onProgress?:RenderOptions["onProgress"];
 }) {
   const loaded=await loadProject(options.input);
+  // Native Rendrix is intentionally loaded only when actual rendering starts.
+  // JSON inspection and validation work with Bun + Zod alone.
+  const {render}=await import("rendrix/render");
   return render({
     input:fileURLToPath(new URL("./composition.tsx",import.meta.url)),
     out:options.out,

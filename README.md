@@ -21,10 +21,11 @@ bun install --frozen-lockfile
 cargo build --release --locked -p rendrix-engine
 cd ../rendrix-json-video
 bun install --frozen-lockfile
-# Rendrix is private/unpublished; link it as a local development dependency.
-bun add --dev 'rendrix@file:../Rendrix/packages/rendrix'
+# JSON validation/inspection require only Bun + Zod, not a Rust build.
 bun run validate
 bun run inspect
+# Native rendering needs the unpublished Rendrix workspace package.
+bun add --dev 'rendrix@file:../Rendrix/packages/rendrix'
 ```
 
 The local `bun add --dev` command installs the unpublished Rendrix package from the sibling checkout. It changes your local development manifest and lockfile; this private preview does not hardcode a machine-specific `file:` dependency in Git. Once Rendrix is published, this can become a normal peer dependency. JSON Video imports only public package entry points (`rendrix` and `rendrix/render`).
@@ -50,7 +51,7 @@ On Windows, the engine path may omit `.exe`. You can also provide `RENDRIX_ENGIN
 
 Each scene has an exact integer `durationInFrames`, a unique `id`, optional per-scene `caption`, `background`, `accent` and `motion` (`none`, `fade`, `slide`, `scale`). Supply `voice:{src,volume}` for recorded narration on a scene, `music:{src,volume}` for BGM, or a local `fonts` array. Audio/TTS files must already exist; **TTS and translation are not implemented here**.
 
-The Zod schema rejects unknown properties, duplicate IDs, unsupported colors, missing assets, invalid timings, project lengths over 36,000 frames and local asset traversal. Strings render as React text, not executable HTML. Asset paths are resolved relative to the JSON file, never the plugin installation directory.
+The Zod schema rejects unknown properties, duplicate IDs, unsupported colors, missing assets, invalid timings, project lengths over 36,000 frames and local asset traversal. Strings render as React text, not executable HTML. JSON validation and inspection do not load the native renderer or require Rendrix to be installed. Asset paths are resolved relative to the JSON file, never the plugin installation directory.
 
 ## Programmatic API
 
