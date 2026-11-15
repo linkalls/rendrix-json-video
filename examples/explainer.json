@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "theme": {
+    "background": "#101d33",
+    "foreground": "#f2f5f6",
+    "accent": "#73d3b5"
+  },
+  "scenes": [
+    {
+      "id": "intro", "kind": "title", "durationInFrames": 60,
+      "title": "JSONから動画を作る。",
+      "subtitle": "Bun + Zod + Rendrix CPU\nブラウザなしでMP4へ。",
+      "motion": "fade", "motionFrames": 12
+    },
+    {
+      "id": "how", "kind": "bullets", "durationInFrames": 90,
+      "title": "制作パイプライン",
+      "bullets": [
+        "JSONでシーンとフレーム数を定義",
+        "Zodで素材と構造を検証",
+        "Reactでフレームを組み立てる",
+        "Rust CPUで高品質レンダリング"
+      ],
+      "motion": "slide", "motionFrames": 14,
+      "caption": "画像・ナレーション・BGMも追加できる"
+    },
+    {
+      "id": "end", "kind": "quote", "durationInFrames": 60,
+      "quote": "レンダラーは速く、動画の設計は自由に。",
+      "attribution": "Rendrix JSON Video",
+      "motion": "scale", "motionFrames": 12
+    }
+  ]
+}
